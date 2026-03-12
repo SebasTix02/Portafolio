@@ -7,6 +7,7 @@ import { useTypewriter } from '../../hooks/useTypewriter';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { Button } from '../ui';
+import Terminal from './Terminal';
 
 /* ───── Mesh Gradient Canvas ───── */
 function MeshCanvas() {
@@ -144,7 +145,7 @@ export default function Hero() {
     <section
       id="inicio"
       ref={heroRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center items-center overflow-x-hidden pt-36 pb-20"
     >
       <MeshCanvas />
 
@@ -160,7 +161,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center w-full">
         {/* Name */}
         <div ref={nameRef} className="opacity-0">
           <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-[-0.02em]">
@@ -203,6 +204,11 @@ export default function Hero() {
           >
             {t('hero.cta_projects')}
           </Button>
+        </div>
+
+        {/* Interactive Terminal (Feature 1) */}
+        <div className="mt-16 flex justify-center pb-12">
+          <Terminal />
         </div>
       </div>
 

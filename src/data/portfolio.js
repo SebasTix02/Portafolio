@@ -5,8 +5,8 @@ export const personalInfo = {
   location: 'Ambato, Tungurahua — Ecuador',
   email: 'sebastixi2002@gmail.com',
   phone: '+593 995120379',
-  linkedin: 'https://www.linkedin.com/in/mateo-sebastian-tixilemamerchan-29728b344',
-  github: 'https://github.com/mateo-tixilema',
+  linkedin: 'https://www.linkedin.com/in/mateo-sebastian-tixilema-merchan-29728b344',
+  github: 'https://github.com/SebasTix02',
   formspreeId: 'xgejkdpw',
 };
 
@@ -18,32 +18,80 @@ export const stats = [
 ];
 
 export const skills = [
-  { category: { es: 'Lenguajes', en: 'Languages' }, items: [
-    { name: 'Python', level: 90, icon: '🐍' },
-    { name: 'JavaScript', level: 85, icon: '⚡' },
-    { name: 'TypeScript', level: 80, icon: '🔷' },
-    { name: 'SQL', level: 88, icon: '🗃️' },
-    { name: 'Java', level: 75, icon: '☕' },
-    { name: 'C#', level: 70, icon: '🔶' },
-  ]},
-  { category: { es: 'Frameworks & Librerías', en: 'Frameworks & Libraries' }, items: [
-    { name: 'React', level: 85, icon: '⚛️' },
-    { name: 'Angular', level: 75, icon: '🅰️' },
-    { name: 'SpringBoot', level: 72, icon: '🍃' },
-    { name: 'Node.js', level: 78, icon: '🟢' },
-  ]},
-  { category: { es: 'Datos & Cloud', en: 'Data & Cloud' }, items: [
-    { name: 'PostgreSQL', level: 85, icon: '🐘' },
-    { name: 'MongoDB', level: 70, icon: '🍃' },
-    { name: 'Power BI', level: 82, icon: '📊' },
-    { name: 'ArcGIS / Leaflet', level: 75, icon: '🗺️' },
-    { name: 'Machine Learning', level: 70, icon: '🤖' },
-  ]},
+  {
+    category: { es: 'Lenguajes', en: 'Languages' }, items: [
+      { name: 'Python', level: 90, icon: '🐍' },
+      { name: 'JavaScript', level: 85, icon: '⚡' },
+      { name: 'TypeScript', level: 80, icon: '🔷' },
+      { name: 'SQL', level: 88, icon: '🗃️' },
+      { name: 'Java', level: 75, icon: '☕' },
+      { name: 'C#', level: 70, icon: '🔶' },
+    ]
+  },
+  {
+    category: { es: 'Frameworks & Librerías', en: 'Frameworks & Libraries' }, items: [
+      { name: 'React', level: 85, icon: '⚛️' },
+      { name: 'Angular', level: 75, icon: '🅰️' },
+      { name: 'SpringBoot', level: 72, icon: '🍃' },
+      { name: 'Node.js', level: 78, icon: '🟢' },
+    ]
+  },
+  {
+    category: { es: 'Datos & Cloud', en: 'Data & Cloud' }, items: [
+      { name: 'PostgreSQL', level: 85, icon: '🐘' },
+      { name: 'MongoDB', level: 70, icon: '🍃' },
+      { name: 'Power BI', level: 82, icon: '📊' },
+      { name: 'ArcGIS / Leaflet', level: 75, icon: '🗺️' },
+      { name: 'Machine Learning', level: 70, icon: '🤖' },
+    ]
+  },
 ];
 
 export const experiences = [
   {
     id: 1,
+    role: { es: 'Desarrollador de Software (Full Stack)', en: 'Full Stack Software Engineer' },
+    company: 'JuvoMOS',
+    location: 'Remote',
+    period: { es: 'Marzo 2026 — Presente', en: 'Mar 2026 — Present' },
+    description: {
+      es: [
+        'Desarrollo de arquitectura multi-tenant escalable utilizando Next.js y Supabase',
+        'Optimización de lógica de negocio mediante Edge Functions y suscripciones en tiempo real',
+        'Refactorización de vistas SQL complejas para dashboards de análisis financiero masivo',
+      ],
+      en: [
+        'Development of scalable multi-tenant architecture using Next.js and Supabase',
+        'Optimization of business logic via Edge Functions and real-time subscriptions',
+        'Refactoring complex SQL views for high-volume financial analysis dashboards',
+      ],
+    },
+    stack: ['Next.js', 'Supabase', 'TypeScript', 'PostgreSQL', 'Edge Functions', 'Tailwind CSS'],
+  },
+  {
+    id: 2,
+    role: { es: 'Desarrollador Full Stack y estratega de datos (autónomo)', en: 'Freelance Full Stack Developer & Data Strategist' },
+    company: 'Independent',
+    location: 'Ambato',
+    period: { es: 'Agosto 2025 — Febrero 2026', en: 'Aug 2025 — Feb 2026' },
+    description: {
+      es: [
+        'Mantenimiento técnico integral y optimización SEO/Performance de sitios WordPress',
+        'Gestión y optimización de campañas en Google Ads orientadas a la conversión y ROI',
+        'Análisis de datos de tráfico y comportamiento de usuario para la toma de decisiones',
+        'Automatización de reportes de rendimiento publicitario mediante procesamiento de datos',
+      ],
+      en: [
+        'Comprehensive technical maintenance and SEO/Performance optimization for WordPress sites',
+        'Management and optimization of Google Ads campaigns focused on conversion and ROI',
+        'Data analysis of traffic and user behavior for strategic decision-making',
+        'Automation of advertising performance reports through data processing',
+      ],
+    },
+    stack: ['WordPress', 'Google Ads', 'Google Analytics', 'Python', 'SEO', 'Data Analysis'],
+  },
+  {
+    id: 3,
     role: { es: 'Desarrollador de Sistemas e Ingeniero de Datos', en: 'Systems Developer & Data Engineer' },
     company: 'Fideos Victoria',
     location: 'Ambato',
@@ -65,7 +113,7 @@ export const experiences = [
     stack: ['Python', 'PostgreSQL', 'React', 'Power BI', 'OSRM', 'ArcGIS', 'ML'],
   },
   {
-    id: 2,
+    id: 4,
     role: { es: 'Desarrollador de Tecnologías de la Información', en: 'IT Developer' },
     company: 'EP-EMA',
     location: 'Ambato',
@@ -98,7 +146,7 @@ export const projects = [
     },
     stack: ['Python', 'React', 'PostgreSQL', 'Scikit-learn', 'ACO'],
     link: 'https://repositorio.uta.edu.ec/server/api/core/bitstreams/705249fa-3792-41f8-b3c3-8ac5e0c76345/content',
-    featured: true,
+    featured: false,
   },
   {
     id: 2,
@@ -110,8 +158,8 @@ export const projects = [
       en: 'Inventory management for Universidad Técnica de Ambato. Complete tracking and control system.',
     },
     stack: ['React', 'SpringBoot', 'PostgreSQL'],
-    link: 'https://portafolio-web-taupe.vercel.app/portafolio.html',
-    featured: true,
+    link: null,
+    featured: false,
   },
   {
     id: 3,
@@ -123,7 +171,7 @@ export const projects = [
       en: 'Comprehensive management of students, teachers, and courses with admin panel.',
     },
     stack: ['Angular', 'Java', 'MySQL'],
-    link: 'https://portafolio-web-taupe.vercel.app/portafolio.html',
+    link: null,
     featured: false,
   },
   {
@@ -136,7 +184,7 @@ export const projects = [
       en: 'Real-time temperature and humidity control with IoT sensors and reactive dashboard.',
     },
     stack: ['React', 'Node.js', 'MongoDB', 'Arduino'],
-    link: 'https://portafolioweb-taupe.vercel.app/portafolio.html',
+    link: null,
     featured: false,
   },
 ];
@@ -199,4 +247,44 @@ export const navLinks = [
   { id: 'proyectos', labelKey: 'nav.projects' },
   { id: 'educacion', labelKey: 'nav.education' },
   { id: 'contacto', labelKey: 'nav.contact' },
+];
+
+export const skillNodes = [
+  { id: "Python", category: "language", level: 90, color: "#3B82F6" },
+  { id: "React", category: "framework", level: 85, color: "#06B6D4" },
+  { id: "PostgreSQL", category: "database", level: 85, color: "#10B981" },
+  { id: "Power BI", category: "tool", level: 82, color: "#F59E0B" },
+  { id: "Java", category: "language", level: 75, color: "#3B82F6" },
+  { id: "Angular", category: "framework", level: 75, color: "#06B6D4" },
+  { id: "ArcGIS", category: "tool", level: 75, color: "#F59E0B" },
+  { id: "SpringBoot", category: "framework", level: 72, color: "#06B6D4" },
+  { id: "MongoDB", category: "database", level: 70, color: "#10B981" },
+  { id: "Oracle", category: "database", level: 68, color: "#10B981" },
+  { id: "TypeScript", category: "language", level: 80, color: "#3B82F6" },
+  { id: "NodeJS", category: "framework", level: 78, color: "#06B6D4" },
+  { id: "C#", category: "language", level: 70, color: "#3B82F6" },
+  { id: "Leaflet", category: "tool", level: 75, color: "#F59E0B" },
+  { id: "OSRM", category: "tool", level: 70, color: "#F59E0B" },
+  { id: "ML/Sklearn", category: "tool", level: 70, color: "#8B5CF6" },
+];
+
+export const skillLinks = [
+  { source: "Python", target: "PostgreSQL" },
+  { source: "Python", target: "React" },
+  { source: "Python", target: "ML/Sklearn" },
+  { source: "React", target: "PostgreSQL" },
+  { source: "React", target: "TypeScript" },
+  { source: "React", target: "NodeJS" },
+  { source: "Java", target: "SpringBoot" },
+  { source: "Java", target: "Oracle" },
+  { source: "Java", target: "Angular" },
+  { source: "Angular", target: "PostgreSQL" },
+  { source: "Angular", target: "TypeScript" },
+  { source: "Leaflet", target: "ArcGIS" },
+  { source: "Leaflet", target: "OSRM" },
+  { source: "Leaflet", target: "Python" },
+  { source: "NodeJS", target: "MongoDB" },
+  { source: "Power BI", target: "PostgreSQL" },
+  { source: "Python", target: "ArcGIS" },
+  { source: "SpringBoot", target: "PostgreSQL" },
 ];

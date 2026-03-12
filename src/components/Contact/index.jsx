@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Loader2, CheckCircle, AlertCircle, Mail, Phone, Linkedin, MapPin } from 'lucide-react';
+import { Send, Loader2, CheckCircle, AlertCircle, Mail, Phone, Linkedin, MapPin, Github } from 'lucide-react';
 import { personalInfo } from '../../data/portfolio';
 import { SectionHeading, Button } from '../ui';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
@@ -16,6 +16,7 @@ export default function Contact() {
     { icon: Mail, label: t('contact.labels.email'), href: `mailto:${personalInfo.email}`, value: personalInfo.email },
     { icon: Phone, label: t('contact.labels.phone'), href: `tel:${personalInfo.phone}`, value: personalInfo.phone },
     { icon: Linkedin, label: t('contact.labels.linkedin'), href: personalInfo.linkedin, value: 'LinkedIn Profile' },
+    { icon: Github, label: 'GitHub', href: personalInfo.github, value: 'GitHub Profile' },
     { icon: MapPin, label: t('contact.labels.location'), href: null, value: personalInfo.location },
   ];
 

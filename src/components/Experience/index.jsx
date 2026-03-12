@@ -90,17 +90,19 @@ function TimelineNode({ experience, index, isLast, lang }) {
   );
 }
 
+import ScrollStory from './ScrollStory';
+
 export default function Experience() {
   const ref = useSectionReveal();
   const { t, lang } = useLanguage();
 
   return (
     <section id="experiencia" className="relative py-24 md:py-32" ref={ref}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Mobile standard view */}
+      <div className="md:hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="reveal-child">
           <SectionHeading number="03" title={t('experience.title')} subtitle={t('experience.subtitle')} />
         </div>
-
         <div className="reveal-child">
           {experiences.map((exp, i) => (
             <TimelineNode
@@ -112,6 +114,11 @@ export default function Experience() {
             />
           ))}
         </div>
+      </div>
+
+      {/* Desktop ScrollStory view */}
+      <div className="hidden md:block">
+        <ScrollStory />
       </div>
     </section>
   );

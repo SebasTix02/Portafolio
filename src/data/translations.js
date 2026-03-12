@@ -82,8 +82,6 @@ export const translations = {
       },
     },
     footer: {
-      madeWith: 'Hecho con',
-      andCoffee: 'y mucho café.',
       backToTop: 'Volver arriba',
     },
     theme: {
@@ -178,8 +176,6 @@ export const translations = {
       },
     },
     footer: {
-      madeWith: 'Made with',
-      andCoffee: 'and lots of coffee.',
       backToTop: 'Back to top',
     },
     theme: {

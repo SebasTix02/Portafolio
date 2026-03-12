@@ -141,18 +141,32 @@ export default function Navbar() {
 
             {/* Mobile hamburger */}
             <button
-              className="md:hidden relative w-10 h-10 flex items-center justify-center text-[var(--text-primary)]"
+              className="md:hidden relative w-10 h-10 flex items-center justify-center text-[var(--text-primary)] z-[110] rounded-full bg-[var(--bg-secondary)] border border-[var(--border)]"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
               <AnimatePresence mode="wait">
                 {mobileOpen ? (
-                  <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <X size={24} />
+                  <motion.div 
+                    key="close" 
+                    initial={{ rotate: -90, opacity: 0 }} 
+                    animate={{ rotate: 0, opacity: 1 }} 
+                    exit={{ rotate: 90, opacity: 0 }} 
+                    transition={{ duration: 0.2 }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <X size={20} />
                   </motion.div>
                 ) : (
-                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <Menu size={24} />
+                  <motion.div 
+                    key="menu" 
+                    initial={{ rotate: 90, opacity: 0 }} 
+                    animate={{ rotate: 0, opacity: 1 }} 
+                    exit={{ rotate: -90, opacity: 0 }} 
+                    transition={{ duration: 0.2 }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <Menu size={20} />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -169,7 +183,8 @@ export default function Navbar() {
             animate={{ opacity: 1, height: '100dvh' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden fixed inset-0 top-16 bg-[var(--bg-primary)]/95 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-6"
+            className="md:hidden fixed inset-0 top-0 pt-20 bg-[var(--bg-primary)] supports-[backdrop-filter]:bg-[var(--bg-primary)]/80 backdrop-blur-[40px] z-[100] flex flex-col items-center justify-center gap-6"
+            style={{ WebkitBackdropFilter: 'blur(40px)' }}
           >
             {navLinks.map((link, i) => (
               <motion.div

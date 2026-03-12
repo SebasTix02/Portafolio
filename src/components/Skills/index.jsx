@@ -2,12 +2,13 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LayoutGrid, BarChart3 } from 'lucide-react';
+import { LayoutGrid, BarChart3, Network } from 'lucide-react';
 import { skills } from '../../data/portfolio';
 import { SectionHeading } from '../ui';
 import { Tooltip } from 'react-tooltip';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
 import { useLanguage } from '../../context/LanguageContext';
+import SkillGraph from './SkillGraph';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,11 +116,19 @@ export default function Skills() {
             >
               <LayoutGrid size={14} /> {t('skills.badges')}
             </button>
+            <button
+              onClick={() => setViewMode('graph')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                viewMode === 'graph' ? 'bg-accent text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Network size={14} /> {lang === 'es' ? 'Grafo' : 'Graph'}
+            </button>
           </div>
         </div>
 
         <AnimatePresence mode="wait">
-          {viewMode === 'bars' ? (
+          {viewMode === 'bars' && (
             <motion.div
               key="bars"
               initial={{ opacity: 0, y: 20 }}
@@ -142,7 +151,9 @@ export default function Skills() {
                 </div>
               ))}
             </motion.div>
-          ) : (
+          )}
+          
+          {viewMode === 'badges' && (
             <motion.div
               key="badges"
               initial={{ opacity: 0, y: 20 }}
@@ -165,6 +176,19 @@ export default function Skills() {
                 </div>
               ))}
               <Tooltip id="skill-tip" className="!bg-[var(--bg-secondary)] !text-[var(--text-primary)] !text-xs !font-mono !border !border-[var(--border)] !rounded-lg" />
+            </motion.div>
+          )}
+
+          {viewMode === 'graph' && (
+            <motion.div
+              key="graph"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="reveal-child"
+            >
+              <SkillGraph />
             </motion.div>
           )}
         </AnimatePresence>

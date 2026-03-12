@@ -1,4 +1,4 @@
-import { Heart, ArrowUp } from 'lucide-react';
+import { Heart, ArrowUp, Github, Linkedin } from 'lucide-react';
 import { Link as ScrollLink } from 'react-scroll';
 import { personalInfo } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
@@ -17,10 +17,17 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-[var(--text-muted)] flex items-center gap-1">
-            © {new Date().getFullYear()} {personalInfo.name} {personalInfo.lastName}. {t('footer.madeWith')}
-            <Heart size={13} className="text-accent mx-0.5" fill="currentColor" />
-            {t('footer.andCoffee')}
+            © {new Date().getFullYear()} {personalInfo.name} {personalInfo.lastName}.
           </p>
+
+          <div className="flex items-center gap-4">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" aria-label="GitHub">
+              <Github size={20} />
+            </a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-[var(--text-muted)] hover:text-[#0A66C2] transition-colors" aria-label="LinkedIn">
+              <Linkedin size={20} />
+            </a>
+          </div>
 
           <ScrollLink
             to="inicio"
