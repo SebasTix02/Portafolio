@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
 import { stats } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
@@ -28,7 +28,7 @@ export default function About() {
               {stats.map((stat, i) => {
                 const Icon = iconMap[i];
                 return (
-                  <motion.div
+                  <m.div
                     key={i}
                     className="relative p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] group hover:border-[var(--border-hover)] transition-colors"
                     whileHover={{ y: -4 }}
@@ -40,7 +40,7 @@ export default function About() {
                     <div className="text-xs text-[var(--text-muted)] mt-1 leading-tight">
                       {typeof stat.label === 'object' ? stat.label[lang] : stat.label}
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>

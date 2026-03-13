@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import { certifications } from '../../data/portfolio';
 import { SectionHeading } from '../ui';
@@ -18,14 +18,13 @@ export default function Certifications() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 reveal-child">
           {certifications.map((cert, i) => (
-            <motion.div
-              key={i}
-              className="shimmer-card relative rounded-xl glass p-4 group hover:border-[var(--border-hover)] transition-colors"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+            <m.div
+              key={cert.name}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              whileHover={{ y: -3 }}
+              transition={{ delay: i * 0.1 }}
+              className="flex items-center gap-4 group p-3 rounded-lg hover:bg-[var(--bg-secondary)] transition-colors border border-transparent hover:border-[var(--border)]"
             >
               <div
                 className="absolute top-0 left-4 right-4 h-px"
@@ -47,7 +46,7 @@ export default function Certifications() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,19 +1,25 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { gsap } from 'gsap';
 import { MapPin, ChevronDown, Download, Mail } from 'lucide-react';
 import { personalInfo } from '../../data/portfolio';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { lazy, Suspense } from 'react';
+import { useDeviceCapability } from '../../hooks/useDeviceCapability';
+import { SectionSkeleton } from '../ui/SectionSkeleton';
 import { Button } from '../ui';
-import Terminal from './Terminal';
+
+const Terminal = lazy(() => import('./Terminal'));
 
 /* ───── Mesh Gradient Canvas ───── */
 function MeshCanvas() {
   const canvasRef = useRef(null);
   const animRef = useRef(null);
   const { theme } = useTheme();
+  const reducedMotion = useReducedMotion();
 
   const draw = useCallback((ctx, w, h, t, isDark) => {
     ctx.clearRect(0, 0, w, h);
@@ -82,13 +88,12 @@ function MeshCanvas() {
   }, [draw, theme]);
 
   return (
-    <motion.canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full"
-      key={theme}
+    <m.canvas
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: reducedMotion ? 0.1 : 2 }}
+      ref={canvasRef}
+      className="absolute inset-0 z-0 pointer-events-none"
     />
   );
 }
@@ -102,6 +107,8 @@ export default function Hero() {
   const ctaRef = useRef(null);
 
   const { t, lang } = useLanguage();
+  const { canUseParticles } = useDeviceCapability();
+  const reducedMotion = useReducedMotion();
   const roles = t('hero.roles');
   const typedText = useTypewriter(Array.isArray(roles) ? roles : ['Software Developer'], 80, 50, 2000);
 
@@ -147,7 +154,7 @@ export default function Hero() {
       ref={heroRef}
       className="relative min-h-screen flex flex-col justify-center items-center overflow-x-hidden pt-36 pb-20"
     >
-      <MeshCanvas />
+      {canUseParticles && <MeshCanvas />}
 
       {/* Grid overlay */}
       <div
@@ -208,19 +215,32 @@ export default function Hero() {
 
         {/* Interactive Terminal (Feature 1) */}
         <div className="mt-16 flex justify-center pb-12">
-          <Terminal />
+          <Suspense fallback={<SectionSkeleton height="300px" className="rounded-xl" />}>
+            <Terminal />
+          </Suspense>
         </div>
       </div>
 
+      {/* Background Glows (Optimized) */}
+      <m.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] pointer-events-none z-0 overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reducedMotion ? 0.1 : 2, delay: 0.5 }}
+      >
+        <div className="absolute top-[20%] left-[10%] w-[30%] h-[30%] bg-indigo-500/10 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-[20%] right-[10%] w-[40%] h-[40%] bg-amber-500/5 rounded-full blur-[140px] animate-pulse delay-700" />
+      </m.div>
+
       {/* Scroll indicator — positioned with bottom spacing */}
-      <motion.div
+      <m.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-muted)]"
-        animate={{ y: [0, 8, 0] }}
+        animate={reducedMotion ? { y: 0 } : { y: [0, 8, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       >
         <span className="text-xs font-mono tracking-widest uppercase">{t('hero.scroll')}</span>
         <ChevronDown size={16} />
-      </motion.div>
+      </m.div>
     </section>
   );
 }

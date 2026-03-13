@@ -1,27 +1,25 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Cursor() {
+    const cursorRef = useRef(null);
     const [isHovering, setIsHovering] = useState(false);
     const [isClicking, setIsClicking] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
-
-    const cursorX = useMotionValue(-100);
-    const cursorY = useMotionValue(-100);
-
-    const springConfig = { damping: 25, stiffness: 250, mass: 0.5 };
-    const x = useSpring(cursorX, springConfig);
-    const y = useSpring(cursorY, springConfig);
 
     useEffect(() => {
         // Hide on touch devices
         const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         if (isTouchDevice) return;
 
-        const moveCursor = (e) => {
-            cursorX.set(e.clientX - 6);
-            cursorY.set(e.clientY - 6);
-            if (!isVisible) setIsVisible(true);
+        let rafId;
+        const handleMove = (e) => {
+            rafId = requestAnimationFrame(() => {
+                if (cursorRef.current) {
+                    // Update transform directly bypassing React state and Framer Motion
+                    cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                }
+                if (!isVisible) setIsVisible(true);
+            });
         };
 
         const handleMouseDown = () => setIsClicking(true);
@@ -35,7 +33,7 @@ export default function Cursor() {
             });
         };
 
-        window.addEventListener('mousemove', moveCursor);
+        window.addEventListener('mousemove', handleMove);
         window.addEventListener('mousedown', handleMouseDown);
         window.addEventListener('mouseup', handleMouseUp);
 
@@ -44,32 +42,42 @@ export default function Cursor() {
         observer.observe(document.body, { childList: true, subtree: true });
 
         return () => {
-            window.removeEventListener('mousemove', moveCursor);
+            window.removeEventListener('mousemove', handleMove);
             window.removeEventListener('mousedown', handleMouseDown);
             window.removeEventListener('mouseup', handleMouseUp);
             observer.disconnect();
+            if (rafId) cancelAnimationFrame(rafId);
         };
-    }, [cursorX, cursorY, isVisible]);
+    }, [isVisible]);
 
     if (!isVisible) return null;
 
+    // We use standard CSS transitions for width/height scale since movement is RAF
+    const size = isHovering ? 48 : 12;
+    const offset = isHovering ? -24 : -6;
+    const scale = isClicking ? 0.8 : 1;
+
     return (
-        <motion.div
-            className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full mix-blend-difference"
-            style={{ x, y }}
-            animate={{
-                width: isHovering ? 48 : 12,
-                height: isHovering ? 48 : 12,
-                scale: isClicking ? 0.8 : 1,
-                marginLeft: isHovering ? -18 : 0,
-                marginTop: isHovering ? -18 : 0,
+        <div
+            ref={cursorRef}
+            className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference"
+            style={{ 
+                width: size,
+                height: size,
+                marginLeft: offset,
+                marginTop: offset,
+                transform: 'translate(-100px, -100px) scale(1)', // Initial hidden state
+                transition: 'width 0.2s ease-out, height 0.2s ease-out, margin 0.2s ease-out, transform 0.1s linear' // don't transition the translate to avoid latency, only scale if needed
             }}
-            transition={{ type: 'spring', damping: 20, stiffness: 300, mass: 0.5 }}
         >
             <div
                 className="w-full h-full rounded-full"
-                style={{ backgroundColor: 'var(--accent-primary)' }}
+                style={{ 
+                    backgroundColor: 'var(--accent-primary)',
+                    transform: `scale(${scale})`,
+                    transition: 'transform 0.15s ease-out'
+                }}
             />
-        </motion.div>
+        </div>
     );
 }

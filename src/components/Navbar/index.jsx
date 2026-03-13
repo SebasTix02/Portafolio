@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Link as ScrollLink } from 'react-scroll';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { navLinks, personalInfo } from '../../data/portfolio';
@@ -20,18 +20,18 @@ function ThemeToggle() {
       title={isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
       aria-label="Toggle theme"
     >
-      <motion.div
+      <m.div
         className="w-[22px] h-[22px] rounded-full bg-white flex items-center justify-center shadow-sm"
         animate={{ x: isDark ? 0 : 22 }}
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       >
-        <motion.div
+        <m.div
           animate={{ rotate: isDark ? 0 : 360 }}
           transition={{ duration: 0.4 }}
         >
           {isDark ? <Moon size={12} className="text-indigo-600" /> : <Sun size={12} className="text-amber-600" />}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </button>
   );
 }
@@ -51,7 +51,7 @@ function LangToggle() {
           className="relative px-2 py-1 text-xs font-medium rounded-full transition-colors z-10 cursor-pointer"
         >
           {lang === l && (
-            <motion.div
+            <m.div
               layoutId="langIndicator"
               className="absolute inset-0 bg-accent rounded-full"
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
@@ -84,13 +84,14 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <motion.nav
+    <m.nav
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? 'bg-[var(--bg-primary)]/50 backdrop-blur-3xl border-b border-[var(--border)] supports-[backdrop-filter]:bg-[var(--bg-primary)]/50' : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+        ? 'bg-[var(--bg-primary)]/80 backdrop-blur-[24px] border-b border-[var(--border)] shadow-[0_4px_30px_rgba(0,0,0,0.1)]' : 'bg-transparent'
         }`}
+      style={{ WebkitBackdropFilter: scrolled ? 'blur(24px)' : 'none' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -119,7 +120,7 @@ export default function Navbar() {
                   {t(link.labelKey)}
                 </span>
                 {activeSection === link.id && (
-                  <motion.div
+                  <m.div
                     layoutId="nav-indicator"
                     className="absolute bottom-0 left-3 right-3 h-[2px] bg-accent rounded-full"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
@@ -144,7 +145,7 @@ export default function Navbar() {
             >
               <AnimatePresence mode="wait">
                 {mobileOpen ? (
-                  <motion.div
+                  <m.div
                     key="close"
                     initial={{ rotate: -90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
@@ -153,9 +154,9 @@ export default function Navbar() {
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <X size={20} />
-                  </motion.div>
+                  </m.div>
                 ) : (
-                  <motion.div
+                  <m.div
                     key="menu"
                     initial={{ rotate: 90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
@@ -164,7 +165,7 @@ export default function Navbar() {
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <Menu size={20} />
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </button>
@@ -175,16 +176,16 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: '100dvh' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden fixed inset-0 top-0 pt-20 bg-[var(--bg-primary)] supports-[backdrop-filter]:bg-[var(--bg-primary)]/80 backdrop-blur-[40px] z-[100] flex flex-col items-center justify-center gap-6"
-            style={{ WebkitBackdropFilter: 'blur(40px)' }}
+            className="md:hidden fixed inset-0 top-0 pt-20 bg-[var(--bg-primary)]/90 backdrop-blur-[32px] z-[100] flex flex-col items-center justify-center gap-6"
+            style={{ WebkitBackdropFilter: 'blur(32px)' }}
           >
             {navLinks.map((link, i) => (
-              <motion.div
+              <m.div
                 key={link.id}
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -201,7 +202,7 @@ export default function Navbar() {
                   <span className="text-accent font-mono text-sm mr-2">0{i + 1}</span>
                   {t(link.labelKey)}
                 </ScrollLink>
-              </motion.div>
+              </m.div>
             ))}
 
             {/* Mobile toggles */}
@@ -209,9 +210,9 @@ export default function Navbar() {
               <LangToggle />
               <ThemeToggle />
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </m.nav>
   );
 }

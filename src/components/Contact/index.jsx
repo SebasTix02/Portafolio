@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Send, Loader2, CheckCircle, AlertCircle, Mail, Phone, Linkedin, MapPin, Github } from 'lucide-react';
 import { personalInfo } from '../../data/portfolio';
 import { SectionHeading, Button } from '../ui';
@@ -64,7 +64,7 @@ export default function Contact() {
                 : {};
 
               return (
-                <motion.div key={i} whileHover={link.href ? { x: 4 } : {}}>
+                <m.div key={i} whileHover={link.href ? { x: 4 } : {}}>
                   <Wrapper
                     {...wrapperProps}
                     className="flex items-center gap-4 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors group"
@@ -77,7 +77,7 @@ export default function Contact() {
                       <p className="text-sm text-[var(--text-primary)] font-medium">{link.value}</p>
                     </div>
                   </Wrapper>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -121,22 +121,22 @@ export default function Contact() {
                 </Button>
 
                 {formState === 'success' && (
-                  <motion.span
+                  <m.span
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     className="flex items-center gap-1.5 text-sm text-emerald-400"
                   >
                     <CheckCircle size={16} /> {t('contact.success')}
-                  </motion.span>
+                  </m.span>
                 )}
                 {formState === 'error' && (
-                  <motion.span
+                  <m.span
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     className="flex items-center gap-1.5 text-sm text-red-400"
                   >
                     <AlertCircle size={16} /> {t('contact.error')}
-                  </motion.span>
+                  </m.span>
                 )}
               </div>
             </form>

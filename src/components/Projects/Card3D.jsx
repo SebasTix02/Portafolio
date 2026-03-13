@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Tag, Badge } from '../ui';
 
@@ -8,6 +8,7 @@ const typeColors = {
   'Institucional': '#6366F1',
   'Académico': '#F59E0B',
 };
+
 export default function Card3D({ project, index, lang, t }) {
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -65,7 +66,7 @@ export default function Card3D({ project, index, lang, t }) {
   const typeLabel = t(`projects.types.${project.type}`) || project.type;
 
   return (
-    <motion.article
+    <m.article
       ref={cardRef}
       className={`relative w-full h-full rounded-2xl cursor-pointer flex flex-col ${project.featured ? 'md:col-span-2 md:row-span-2' : ''
         }`}
@@ -80,7 +81,7 @@ export default function Card3D({ project, index, lang, t }) {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <motion.div
+      <m.div
         className="relative flex flex-col h-full flex-1 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border)] overflow-hidden"
         style={{
           rotateX: isMobile ? 0 : rotateX,
@@ -92,7 +93,7 @@ export default function Card3D({ project, index, lang, t }) {
       >
         {/* CSS simulated metallic reflection & point light */}
         {!isMobile && (
-          <motion.div
+          <m.div
             className="absolute inset-0 z-0 pointer-events-none transition-opacity duration-300"
             style={{
               opacity: isHovered ? 1 : 0,
@@ -103,7 +104,7 @@ export default function Card3D({ project, index, lang, t }) {
 
         {/* CSS simulated glowing neon edge */}
         {!isMobile && (
-          <motion.div
+          <m.div
             className="absolute inset-[-1px] rounded-2xl z-0 pointer-events-none transition-opacity duration-300"
             style={{
               opacity: isHovered ? 1 : 0,
@@ -155,7 +156,7 @@ export default function Card3D({ project, index, lang, t }) {
             </a>
           )}
         </div>
-      </motion.div>
-    </motion.article>
+      </m.div>
+    </m.article>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 export function Button({ children, href, variant = 'primary', icon, className = '', ...props }) {
@@ -8,7 +8,7 @@ export function Button({ children, href, variant = 'primary', icon, className = 
         outline: 'bg-transparent text-text-primary border border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-primary-hover',
     };
 
-    const Component = href ? motion.a : motion.button;
+    const Component = href ? m.a : m.button;
     const linkProps = href ? { href, target: href.startsWith('http') ? '_blank' : undefined, rel: href.startsWith('http') ? 'noopener noreferrer' : undefined } : {};
 
     return (

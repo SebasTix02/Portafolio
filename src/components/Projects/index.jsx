@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { projects } from '../../data/portfolio';
 import { SectionHeading, Tag, Badge } from '../ui';

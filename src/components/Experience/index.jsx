@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experiences } from '../../data/portfolio';
@@ -53,7 +53,7 @@ function TimelineNode({ experience, index, isLast, lang }) {
         )}
       </div>
 
-      <motion.div
+      <m.div
         ref={cardRef}
         className="flex-1 pb-10 opacity-0"
         whileHover={{ x: 8 }}
@@ -85,7 +85,7 @@ function TimelineNode({ experience, index, isLast, lang }) {
             ))}
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

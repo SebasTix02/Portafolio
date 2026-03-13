@@ -1,8 +1,9 @@
-import { useRef, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experiences } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { Tag } from '../ui';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,9 +16,10 @@ const splitIntoWords = (text) => {
   ));
 };
 
-export default function ScrollStory() {
+const ScrollStory = React.memo(function ScrollStory() {
   const containerRef = useRef(null);
   const { lang } = useLanguage();
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -31,13 +33,21 @@ export default function ScrollStory() {
       });
 
       const totalItems = experiences.length;
-      const stepTime = 10 / totalItems; // Divide arbitrary timeline length 10
+      const stepTime = 10 / totalItems;
 
       // Chapter 0: Intro
-      tl.to('.ch0-text', { opacity: 0, scale: 0.9, duration: stepTime * 0.2 }, stepTime * 0.1)
-        .to('.ch0-line', { height: 0, opacity: 0, duration: stepTime * 0.1 }, stepTime * 0.1);
+      tl.to('.ch0-text', { 
+          opacity: 0, 
+          scale: reducedMotion ? 1 : 0.9, 
+          duration: reducedMotion ? 0.05 : stepTime * 0.2 
+        }, stepTime * 0.1)
+        .to('.ch0-line', { 
+          scaleY: 0, 
+          originY: 0, 
+          opacity: 0, 
+          duration: reducedMotion ? 0.05 : stepTime * 0.1 
+        }, stepTime * 0.1);
 
-      // Hide all child experiences before scrolling starts
       experiences.forEach((_, i) => {
         tl.set(`.ch-item-${i}`, { opacity: 0 }, 0);
       });
@@ -46,33 +56,61 @@ export default function ScrollStory() {
         const startTime = stepTime * (0.3 + i);
         const isLast = i === totalItems - 1;
         
-        // Progress bar fills up proportionally
-        tl.to('.ch-progress', { height: `${((i + 1) / totalItems) * 80}%`, backgroundColor: i % 2 === 0 ? '#06B6D4' : '#FBBF24', duration: stepTime * 0.5 }, startTime);
-        tl.to(`.ch-dot-${i}`, { backgroundColor: i % 2 === 0 ? '#06B6D4' : '#FBBF24', scale: 1.3, duration: stepTime * 0.2 }, startTime + stepTime * 0.3);
+        // Progress bar fills up proportionally using scaleY (compositor friendly)
+        tl.to('.ch-progress', { 
+          scaleY: (i + 1) / totalItems, 
+          backgroundColor: i % 2 === 0 ? '#06B6D4' : '#FBBF24', 
+          duration: reducedMotion ? 0.1 : stepTime * 0.5 
+        }, startTime);
+
+        tl.to(`.ch-dot-${i}`, { 
+          backgroundColor: i % 2 === 0 ? '#06B6D4' : '#FBBF24', 
+          scale: reducedMotion ? 1 : 1.3, 
+          duration: reducedMotion ? 0.1 : stepTime * 0.2 
+        }, startTime + stepTime * 0.3);
 
         const direction = i % 2 === 0 ? -100 : 100;
 
         // Container fade in and animate children
-        tl.to(`.ch-item-${i}`, { opacity: 1, duration: 0.1 }, startTime - 0.1) // make visible right before animating
-          .fromTo(`.ch-item-${i} .ch-year`, { x: direction, opacity: 0 }, { x: 0, opacity: 1, duration: stepTime * 0.3, ease: 'back.out(1.2)' }, startTime)
-          .fromTo(`.ch-item-${i} .ch-logo`, { y: -50, scale: 0.8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: stepTime * 0.3, ease: 'bounce.out' }, "<")
-          .fromTo(`.ch-item-${i} .ch-role .word`, { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: stepTime * 0.2 }, "<0.1")
-          .fromTo(`.ch-item-${i} .ch-bullet`, { opacity: 0, x: -20 }, { opacity: 1, x: 0, stagger: 0.05, duration: stepTime * 0.2 }, "<0.1")
-          .fromTo(`.ch-item-${i} .ch-tag`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.05, duration: stepTime * 0.2 }, "<0.1");
+        tl.to(`.ch-item-${i}`, { opacity: 1, duration: 0.1 }, startTime - 0.1)
+          .fromTo(`.ch-item-${i} .ch-year`, 
+            { x: reducedMotion ? 0 : direction, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: reducedMotion ? 0.1 : stepTime * 0.3, ease: 'back.out(1.2)' }, startTime)
+          .fromTo(`.ch-item-${i} .ch-logo`, 
+            { y: reducedMotion ? 0 : -50, scale: reducedMotion ? 1 : 0.8, opacity: 0 }, 
+            { y: 0, scale: 1, opacity: 1, duration: reducedMotion ? 0.1 : stepTime * 0.3, ease: 'bounce.out' }, "<")
+          .fromTo(`.ch-item-${i} .ch-role .word`, 
+            { y: reducedMotion ? 0 : 30, opacity: 0 }, 
+            { y: 0, opacity: 1, stagger: reducedMotion ? 0 : 0.05, duration: reducedMotion ? 0.1 : stepTime * 0.2 }, "<0.1")
+          .fromTo(`.ch-item-${i} .ch-bullet`, 
+            { opacity: 0, x: reducedMotion ? 0 : -20 }, 
+            { opacity: 1, x: 0, stagger: reducedMotion ? 0 : 0.05, duration: reducedMotion ? 0.1 : stepTime * 0.2 }, "<0.1")
+          .fromTo(`.ch-item-${i} .ch-tag`, 
+            { opacity: 0, y: reducedMotion ? 0 : 10 }, 
+            { opacity: 1, y: 0, stagger: reducedMotion ? 0 : 0.05, duration: reducedMotion ? 0.1 : stepTime * 0.2 }, "<0.1");
 
         // Animate Exit (If not last)
         if (!isLast) {
           const exitTime = startTime + stepTime * 0.7;
-          tl.to(`.ch-item-${i}`, { opacity: 0, filter: 'blur(10px)', y: -50, duration: stepTime * 0.3 }, exitTime);
+          tl.to(`.ch-item-${i}`, { 
+            opacity: 0, 
+            filter: reducedMotion ? 'none' : 'blur(10px)', 
+            y: reducedMotion ? 0 : -50, 
+            duration: reducedMotion ? 0.1 : stepTime * 0.3 
+          }, exitTime);
         } else {
-           // Pulsating effect for the last item indicator
-           tl.to('.ch-progress', { boxShadow: `0 0 20px ${i % 2 === 0 ? '#06B6D4' : '#FBBF24'}`, duration: stepTime * 0.3, yoyo: true, repeat: 1 }, startTime + stepTime * 0.6);
+           tl.to('.ch-progress', { 
+             boxShadow: `0 0 20px ${i % 2 === 0 ? '#06B6D4' : '#FBBF24'}`, 
+             duration: reducedMotion ? 0.1 : stepTime * 0.3, 
+             yoyo: !reducedMotion, 
+             repeat: reducedMotion ? 0 : 1 
+           }, startTime + stepTime * 0.6);
         }
       });
 
     }, containerRef);
     return () => ctx.revert();
-  }, [lang]);
+  }, [lang, reducedMotion]);
 
   return (
     <div ref={containerRef} className="relative w-full" style={{ height: `${(experiences.length + 1) * 100}vh` }}>
@@ -83,7 +121,10 @@ export default function ScrollStory() {
 
         {/* Global Progress Bar */}
         <div className="absolute right-6 md:right-12 top-[15%] h-[70%] w-1 bg-[var(--bg-tertiary)] rounded-full z-50">
-          <div className="ch-progress absolute top-0 left-0 w-full bg-accent rounded-full transition-colors duration-500" style={{ height: '0%' }} />
+          <div 
+            className="ch-progress absolute top-0 left-0 w-full bg-accent rounded-full transition-colors duration-500 origin-top" 
+            style={{ height: '80%', transform: 'scaleY(0)', willChange: 'transform' }} 
+          />
           {experiences.map((exp, i) => (
              <div 
                key={`dot-${i}`} 
@@ -100,7 +141,7 @@ export default function ScrollStory() {
           <h2 className="ch0-text font-display font-extrabold text-4xl md:text-6xl text-[var(--text-primary)] tracking-tight">
             {lang === 'es' ? 'Mi historia profesional' : 'My professional journey'}
           </h2>
-          <div className="ch0-line w-px h-32 bg-gradient-to-b from-accent to-transparent mt-8" />
+          <div className="ch0-line w-px h-32 bg-gradient-to-b from-accent to-transparent mt-8 origin-top" />
         </div>
 
         {/* Dynamic Experience Items */}
@@ -125,7 +166,7 @@ export default function ScrollStory() {
                     {periodText.split('—')[0].trim()}
                   </div>
                   <div className={`ch-logo mt-4 w-24 h-24 md:w-32 md:h-32 rounded-full ${bgClass} border ${borderClass} ${shadowClass} flex items-center justify-center backdrop-blur-md relative`}>
-                     {!isEven && <div className={`absolute inset-[-10px] rounded-full border border-[#FBBF24]/20 border-dashed animate-[spin_10s_linear_infinite]`} />}
+                     {!isEven && !reducedMotion && <div className={`absolute inset-[-10px] rounded-full border border-[#FBBF24]/20 border-dashed animate-[spin_10s_linear_infinite]`} />}
                     <span className={`font-display font-black text-3xl md:text-4xl ${colorClass}`}>
                       {exp.company.substring(0,2).toUpperCase()}
                     </span>
@@ -158,4 +199,6 @@ export default function ScrollStory() {
       </div>
     </div>
   );
-}
+});
+
+export default ScrollStory;

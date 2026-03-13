@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LayoutGrid, BarChart3, Network } from 'lucide-react';
@@ -76,7 +76,7 @@ function SkillBar({ skill, index }) {
 
 function SkillBadge({ skill, lang }) {
   return (
-    <motion.div
+    <m.div
       data-tooltip-id="skill-tip"
       data-tooltip-content={`${skill.name} — ${skill.level}% ${lang === 'es' ? 'de dominio' : 'proficiency'}`}
       className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-all cursor-default group"
@@ -85,7 +85,7 @@ function SkillBadge({ skill, lang }) {
       <span className="text-lg">{skill.icon}</span>
       <span className="text-sm font-medium text-[var(--text-primary)]">{skill.name}</span>
       <span className="text-xs font-mono text-[var(--text-muted)] group-hover:text-accent transition-colors">{skill.level}%</span>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -129,7 +129,7 @@ export default function Skills() {
 
         <AnimatePresence mode="wait">
           {viewMode === 'bars' && (
-            <motion.div
+            <m.div
               key="bars"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -150,11 +150,11 @@ export default function Skills() {
                   </div>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           )}
           
           {viewMode === 'badges' && (
-            <motion.div
+            <m.div
               key="badges"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -176,11 +176,11 @@ export default function Skills() {
                 </div>
               ))}
               <Tooltip id="skill-tip" className="!bg-[var(--bg-secondary)] !text-[var(--text-primary)] !text-xs !font-mono !border !border-[var(--border)] !rounded-lg" />
-            </motion.div>
+            </m.div>
           )}
 
           {viewMode === 'graph' && (
-            <motion.div
+            <m.div
               key="graph"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -189,7 +189,7 @@ export default function Skills() {
               className="reveal-child"
             >
               <SkillGraph />
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

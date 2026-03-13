@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { GraduationCap, Award } from 'lucide-react';
 import { education, achievements } from '../../data/portfolio';
 import { SectionHeading, Badge } from '../ui';
@@ -11,7 +11,7 @@ function EducationCard({ item, index, lang, t }) {
   const period = typeof item.period === 'object' ? item.period[lang] : item.period;
 
   return (
-    <motion.div
+    <m.div
       className="relative shimmer-card rounded-2xl glass p-6 group hover:border-[var(--border-hover)] transition-colors"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ function EducationCard({ item, index, lang, t }) {
           )}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -60,7 +60,14 @@ export default function Education() {
   const { t, lang } = useLanguage();
 
   return (
-    <section id="educacion" className="relative py-24 md:py-32" ref={ref}>
+    <m.div
+      ref={ref}
+      id="educacion"
+      className="relative py-24 md:py-32"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="reveal-child">
           <SectionHeading number="05" title={t('education.title')} subtitle={t('education.subtitle')} />
@@ -82,7 +89,7 @@ export default function Education() {
               {achievements.map((a, i) => {
                 const title = typeof a.title === 'object' ? a.title[lang] : a.title;
                 return (
-                  <motion.div
+                  <m.div
                     key={i}
                     className="flex items-center gap-3 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors"
                     whileHover={{ x: 4 }}
@@ -92,13 +99,13 @@ export default function Education() {
                       <p className="text-sm font-medium text-[var(--text-primary)]">{title}</p>
                       <p className="text-xs text-[var(--text-muted)]">{a.institution} · {a.date}</p>
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>
           </div>
         )}
       </div>
-    </section>
+    </m.div>
   );
 }

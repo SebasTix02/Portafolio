@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { personalInfo, skills, projects, experiences, education, certifications } from '../../data/portfolio';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -342,7 +342,7 @@ export default function Terminal() {
   };
 
   return (
-    <motion.div 
+    <m.div 
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 2, ease: "easeOut" }}
@@ -403,6 +403,6 @@ export default function Terminal() {
           </div>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
