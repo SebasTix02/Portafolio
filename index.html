@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6366F1" />
+    
+    <!-- SEO -->
+    <title>Mateo Tixilema — Software Developer & Data Engineer</title>
+    <meta name="description" 
+          content="Software Developer & Data Engineer especializado en
+                   Full Stack, Business Intelligence y Machine Learning.
+                   Ambato, Ecuador.">
+    <meta name="keywords" 
+          content="software developer, data engineer, react, python, 
+                   business intelligence, ecuador, full stack">
+    <meta name="author" content="Mateo Tixilema">
+    
+    <!-- Open Graph (para LinkedIn/WhatsApp preview) -->
+    <meta property="og:title" 
+          content="Mateo Tixilema — Software Developer & Data Engineer">
+    <meta property="og:description" 
+          content="Portfolio de Mateo Tixilema: Full Stack, BI y ML">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_EC">
+    
+    <link rel="icon" type="image/png" href="./assets/logo-D9kd-9AK.png" />
+
+    <!-- Preconnect a Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload font crítica -->
+    <link rel="preload" 
+          href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap"
+          as="style">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+
+    <!-- Anti-FOUC script -->
+    <script>
+      (function() {
+        const theme = localStorage.getItem('portfolio-theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        const active = theme || (prefersDark ? 'dark' : 'light')
+        document.documentElement.classList.remove('dark', 'light');
+        document.documentElement.classList.add(active)
+        document.documentElement.setAttribute('data-theme', active)
+        const l = localStorage.getItem('portfolio-lang');
+        if (l) document.documentElement.lang = l;
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-Ps6bP0oh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-motion-B5I7Mm4e.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-3F-vpylq.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-three-ArdVGMvv.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-gsap-C1L4WldR.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D26TKlyz.css">
+  </head>
+  <body>
+    <!-- SVG inline críticos podrían ir aquí si hiciera falta, los carga React por ahora -->
+    <div id="root"></div>
+  </body>
+</html>
