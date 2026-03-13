@@ -8,7 +8,6 @@ const typeColors = {
   'Institucional': '#6366F1',
   'Académico': '#F59E0B',
 };
-
 export default function Card3D({ project, index, lang, t }) {
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -25,7 +24,7 @@ export default function Card3D({ project, index, lang, t }) {
   // Transform values corresponding to mouse positions (-0.5 to 0.5 input space)
   const rotateX = useTransform(smoothY, [0, 1], [10, -10]);
   const rotateY = useTransform(smoothX, [0, 1], [-10, 10]);
-  
+
   // Light reflection offsets
   const backgroundX = useTransform(smoothX, [0, 1], [100, 0]);
   const backgroundY = useTransform(smoothY, [0, 1], [100, 0]);
@@ -68,12 +67,10 @@ export default function Card3D({ project, index, lang, t }) {
   return (
     <motion.article
       ref={cardRef}
-      className={`relative w-full h-full rounded-2xl cursor-pointer flex flex-col ${
-        project.featured ? 'md:col-span-2 md:row-span-2' : ''
-      }`}
+      className={`relative w-full h-full rounded-2xl cursor-pointer flex flex-col ${project.featured ? 'md:col-span-2 md:row-span-2' : ''
+        }`}
       style={{
         perspective: isMobile ? 'none' : 1000,
-        transformStyle: 'preserve-3d'
       }}
       onPointerEnter={() => setIsHovered(true)}
       onPointerMove={isMobile ? undefined : handlePointerMove}
@@ -88,9 +85,8 @@ export default function Card3D({ project, index, lang, t }) {
         style={{
           rotateX: isMobile ? 0 : rotateX,
           rotateY: isMobile ? 0 : rotateY,
-          transformStyle: 'preserve-3d',
-          boxShadow: isHovered && !isMobile 
-            ? '0 20px 40px -20px rgba(99, 102, 241, 0.15), 0 0 20px rgba(99, 102, 241, 0.1)' 
+          boxShadow: isHovered && !isMobile
+            ? '0 20px 40px -20px rgba(99, 102, 241, 0.15), 0 0 20px rgba(99, 102, 241, 0.1)'
             : '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
         }}
       >
@@ -120,11 +116,8 @@ export default function Card3D({ project, index, lang, t }) {
         )}
 
         {/* HTML Content Overlay */}
-        <div 
-          className="relative px-5 py-6 md:p-8 flex flex-col h-full z-10"
-          style={{ transform: isMobile ? 'none' : 'translateZ(30px)' }} // Parallax the text off the card
-        >
-          <span 
+        <div className="relative px-5 py-6 md:p-8 flex flex-col h-full z-10">
+          <span
             className="absolute top-4 right-4 font-display font-bold text-5xl md:text-6xl text-transparent leading-none transition-opacity duration-500 pointer-events-none"
             style={{ WebkitTextStroke: '1px var(--text-primary)', opacity: isHovered ? 0.08 : 0.04 }}
           >
@@ -155,7 +148,8 @@ export default function Card3D({ project, index, lang, t }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-6 text-sm text-accent hover:text-[var(--accent-glow)] transition-colors link-hover w-fit cursor-pointer"
+              onClick={(e) => e.stopPropagation()}
+              className="relative z-50 pointer-events-auto inline-flex items-center gap-1.5 mt-6 text-sm text-accent hover:text-[var(--accent-glow)] transition-colors cursor-pointer"
             >
               {t('projects.viewProject')} <ExternalLink size={13} />
             </a>

@@ -88,11 +88,9 @@ export default function Navbar() {
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[var(--bg-primary)]/80 backdrop-blur-xl border-b border-[var(--border)]'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        ? 'bg-[var(--bg-primary)]/50 backdrop-blur-3xl border-b border-[var(--border)] supports-[backdrop-filter]:bg-[var(--bg-primary)]/50' : 'bg-transparent'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
@@ -116,9 +114,8 @@ export default function Navbar() {
                 className="relative px-3 py-2 text-sm cursor-pointer rounded-md transition-colors"
                 onClick={() => setMobileOpen(false)}
               >
-                <span className={`relative z-10 ${
-                  activeSection === link.id ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}>
+                <span className={`relative z-10 ${activeSection === link.id ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}>
                   {t(link.labelKey)}
                 </span>
                 {activeSection === link.id && (
@@ -147,22 +144,22 @@ export default function Navbar() {
             >
               <AnimatePresence mode="wait">
                 {mobileOpen ? (
-                  <motion.div 
-                    key="close" 
-                    initial={{ rotate: -90, opacity: 0 }} 
-                    animate={{ rotate: 0, opacity: 1 }} 
-                    exit={{ rotate: 90, opacity: 0 }} 
+                  <motion.div
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <X size={20} />
                   </motion.div>
                 ) : (
-                  <motion.div 
-                    key="menu" 
-                    initial={{ rotate: 90, opacity: 0 }} 
-                    animate={{ rotate: 0, opacity: 1 }} 
-                    exit={{ rotate: -90, opacity: 0 }} 
+                  <motion.div
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                     className="absolute inset-0 flex items-center justify-center"
                   >
